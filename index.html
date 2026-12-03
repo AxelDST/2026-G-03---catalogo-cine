@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#172554">
+    <title>Mi catálogo de películas</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Mi catálogo, inicio">
+        <span class="brand-mark" aria-hidden="true">▶</span>
+        <span>Mi catálogo</span>
+      </a>
+      <div id="account-bar" class="account-bar" hidden>
+        <span id="account-email" class="account-email"></span>
+        <button id="logout-button" class="button button-quiet" type="button">Cerrar sesión</button>
+      </div>
+    </header>
+
+    <main class="page">
+      <section id="auth-section" class="auth-card">
+        <p class="eyebrow">TU COLECCIÓN PERSONAL</p>
+        <h1 id="auth-title">Iniciar sesión</h1>
+        <p class="muted">Ingresá para organizar tus películas.</p>
+        <form id="auth-form">
+          <label for="auth-email">Correo electrónico</label>
+          <input id="auth-email" type="email" autocomplete="email" required>
+
+          <label for="auth-password">Contraseña</label>
+          <input id="auth-password" type="password" autocomplete="current-password" minlength="6" required>
+
+          <button id="auth-submit" class="button button-primary button-wide" type="submit">Ingresar</button>
+        </form>
+        <p class="switch-auth">
+          <span id="auth-switch-prompt">¿No tenés cuenta?</span>
+          <button id="auth-switch-button" class="text-button" type="button">Crear una</button>
+        </p>
+        <p id="auth-message" class="message" aria-live="polite"></p>
+      </section>
+
+      <section id="catalog-section" hidden>
+        <div class="page-heading">
+          <div>
+            <p class="eyebrow">TU COLECCIÓN PERSONAL</p>
+            <h1>Mis películas</h1>
+            <p class="muted">Guardá lo que ya viste y lo que querés ver.</p>
+          </div>
+        </div>
+
+        <section class="panel">
+          <h2 id="movie-form-title">Agregar película</h2>
+          <form id="movie-form" class="movie-form">
+            <div class="field">
+              <label for="movie-title">Título</label>
+              <input id="movie-title" type="text" maxlength="100" required>
+            </div>
+            <div class="field">
+              <label for="movie-director">Director</label>
+              <input id="movie-director" type="text" maxlength="100" required>
+            </div>
+            <div class="field">
+              <label for="movie-genre">Género</label>
+              <input id="movie-genre" type="text" maxlength="50" placeholder="Ej.: Ciencia ficción" required>
+            </div>
+            <div class="field">
+              <label for="movie-year">Año</label>
+              <input id="movie-year" type="number" min="1888" max="2100" required>
+            </div>
+            <div class="field">
+              <label for="movie-status">Estado</label>
+              <select id="movie-status" required>
+                <option value="Por ver">Por ver</option>
+                <option value="Vista">Vista</option>
+              </select>
+            </div>
+            <div class="form-actions">
+              <button id="movie-submit" class="button button-primary" type="submit">Guardar película</button>
+              <button id="cancel-edit" class="button button-secondary" type="button" hidden>Cancelar edición</button>
+            </div>
+          </form>
+          <p id="catalog-message" class="message" aria-live="polite"></p>
+        </section>
+
+        <section class="catalog-list" aria-labelledby="list-heading">
+          <div class="list-heading">
+            <h2 id="list-heading">Mi lista</h2>
+            <span id="movie-count" class="count-badge">0 películas</span>
+          </div>
+          <div id="movie-list" class="movie-grid"></div>
+          <p id="empty-state" class="empty-state" hidden>Todavía no agregaste películas. ¡Empezá con tu primera!</p>
+        </section>
+      </section>
+    </main>
+
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+    <script src="firebase-config.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>

@@ -1,0 +1,39 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /users/{userId}/movies/{movieId} {
+      function isOwner() {
+        return request.auth != null && request.auth.uid == userId;
+      }
+
+      function hasValidMovieData() {
+        return request.resource.data.keys().hasAll([
+            'title', 'director', 'genre', 'year', 'status', 'ownerUid'
+          ])
+          && request.resource.data.keys().hasOnly([
+            'title', 'director', 'genre', 'year', 'status', 'ownerUid', 'createdAt'
+          ])
+          && request.resource.data.title is string
+          && request.resource.data.title.size() > 0
+          && request.resource.data.director is string
+          && request.resource.data.director.size() > 0
+          && request.resource.data.genre is string
+          && request.resource.data.genre.size() > 0
+          && request.resource.data.year is int
+          && request.resource.data.year >= 1888
+          && request.resource.data.year <= 2100
+          && request.resource.data.status in ['Por ver', 'Vista']
+          && request.resource.data.ownerUid == userId;
+      }
+
+      allow read, delete: if isOwner();
+      allow create: if isOwner()
+        && hasValidMovieData()
+        && request.resource.data.createdAt == request.time;
+      allow update: if isOwner()
+        && hasValidMovieData()
+        && request.resource.data.createdAt == resource.data.createdAt;
+    }
+  }
+}
